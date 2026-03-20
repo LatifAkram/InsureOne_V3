@@ -87,7 +87,7 @@ export default function TopHeader() {
         <input
           type="text"
           placeholder="Search policies, claims, or ask AI..."
-          className="w-full pl-12 pr-14 py-3 bg-white/50 backdrop-blur-md border border-white/60 rounded-2xl text-sm font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:bg-white shadow-inner transition-all duration-300 placeholder:text-gray-400"
+          className="w-full pl-12 pr-14 py-3 bg-white/50 backdrop-blur-md border border-white/60 rounded-2xl text-sm font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#EFF0FC]0/30 focus:bg-white shadow-inner transition-all duration-300 placeholder:text-gray-400"
         />
         <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
           <span className="text-[10px] font-bold text-gray-400 bg-gray-100/80 px-2 py-1 rounded-lg border border-gray-200/50 shadow-sm">
@@ -103,7 +103,7 @@ export default function TopHeader() {
             onClick={togglePanel}
             className={cn(
               'relative w-10 h-10 flex items-center justify-center rounded-xl transition-colors',
-              isOpen ? 'bg-purple-50 text-purple-600' : 'hover:bg-gray-100 text-text-muted',
+              isOpen ? 'bg-[#EFF0FC] text-htc-primary' : 'hover:bg-gray-100 text-text-muted',
             )}
           >
             <Bell size={20} />
@@ -125,7 +125,7 @@ export default function TopHeader() {
                 <div className="flex items-center gap-2">
                   <h3 className="text-sm font-bold text-gray-900">Notifications</h3>
                   {unreadCount > 0 && (
-                    <span className="bg-purple-100 text-purple-700 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    <span className="bg-[#D6D3F0] text-htc-btn-hover text-[10px] font-bold px-2 py-0.5 rounded-full">
                       {unreadCount} new
                     </span>
                   )}
@@ -133,7 +133,7 @@ export default function TopHeader() {
                 {unreadCount > 0 && (
                   <button
                     onClick={markAllRead}
-                    className="flex items-center gap-1.5 text-xs font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                    className="flex items-center gap-1.5 text-xs font-medium text-htc-primary hover:text-htc-btn-hover transition-colors"
                   >
                     <CheckCheck size={14} />
                     Mark all read
@@ -145,7 +145,7 @@ export default function TopHeader() {
               <div className="max-h-[400px] overflow-y-auto">
                 {isLoading && notifications.length === 0 ? (
                   <div className="py-12 text-center">
-                    <div className="w-6 h-6 border-2 border-purple-300 border-t-purple-600 rounded-full animate-spin mx-auto" />
+                    <div className="w-6 h-6 border-2 border-purple-300 border-t-htc-primary rounded-full animate-spin mx-auto" />
                     <p className="text-xs text-gray-400 mt-3">Loading...</p>
                   </div>
                 ) : notifications.length === 0 ? (
@@ -167,7 +167,7 @@ export default function TopHeader() {
                         }}
                         className={cn(
                           'w-full flex items-start gap-3 px-5 py-3.5 text-left hover:bg-gray-50/80 transition-colors border-b border-gray-50 last:border-0',
-                          !n.read && 'bg-purple-50/30',
+                          !n.read && 'bg-[#EFF0FC]/30',
                         )}
                       >
                         <div className={cn('w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5', typeColors[n.type])}>
@@ -178,7 +178,7 @@ export default function TopHeader() {
                             <p className={cn('text-sm truncate', n.read ? 'font-medium text-gray-700' : 'font-semibold text-gray-900')}>
                               {n.title}
                             </p>
-                            {!n.read && <span className="w-2 h-2 bg-purple-500 rounded-full shrink-0" />}
+                            {!n.read && <span className="w-2 h-2 bg-[#EFF0FC]0 rounded-full shrink-0" />}
                           </div>
                           <p className="text-xs text-gray-500 mt-0.5 line-clamp-2 leading-relaxed">{n.message}</p>
                           <div className="flex items-center gap-2 mt-1.5">

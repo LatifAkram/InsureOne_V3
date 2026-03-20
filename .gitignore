@@ -31,3 +31,7 @@ server/uploads/chat/*
 *.njsproj
 *.sln
 *.sw?
+
+# SQLite WAL files
+*.db-shm
+*.db-wal

@@ -4,32 +4,43 @@ interface LogoProps {
   size?: 'sm' | 'md'
   linkTo?: string
   hideText?: boolean
+  variant?: 'default' | 'sidebar'
 }
 
 export default function Logo({ size = 'md', linkTo = '/', hideText = false }: LogoProps) {
-  const iconSize = size === 'sm' ? 28 : 32
-  const textSize = size === 'sm' ? 'text-lg' : 'text-xl'
+  /* Collapsed — shield icon only */
+  if (hideText) {
+    return (
+      <Link to={linkTo} className="flex items-center justify-center shrink-0">
+        <div className="w-9 h-9 rounded-xl bg-htc-primary flex items-center justify-center">
+          <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 text-white">
+            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" fill="currentColor" fillOpacity="0.9" />
+            <path d="M12 6l-4 2.5v5L12 16l4-2.5v-5L12 6z" fill="white" fillOpacity="0.3" />
+          </svg>
+        </div>
+      </Link>
+    )
+  }
 
+  const textSize = size === 'sm' ? 'text-[15px]' : 'text-lg'
+
+  /* Expanded — InsureOne text + powered by HTC below */
   return (
-    <Link to={linkTo} className="flex items-center gap-2.5">
-      <div style={{ width: iconSize, height: iconSize }} className="shrink-0">
-        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-          <rect width="40" height="40" rx="12" fill="url(#logo-grad)" />
-          <path d="M20 10L28 15V25L20 30L12 25V15L20 10Z" fill="white" fillOpacity="0.9" />
-          <path d="M20 14L24 16.5V21.5L20 24L16 21.5V16.5L20 14Z" fill="url(#logo-grad)" />
-          <defs>
-            <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#8B5CF6" />
-              <stop offset="1" stopColor="#6C3AED" />
-            </linearGradient>
-          </defs>
+    <Link to={linkTo} className="flex items-center gap-2.5 shrink-0">
+      <div className="w-8 h-8 rounded-lg bg-htc-primary flex items-center justify-center shrink-0">
+        <svg viewBox="0 0 24 24" fill="none" className="w-4.5 h-4.5 text-white">
+          <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" fill="currentColor" fillOpacity="0.9" />
+          <path d="M12 6l-4 2.5v5L12 16l4-2.5v-5L12 6z" fill="white" fillOpacity="0.3" />
         </svg>
       </div>
-      {!hideText && (
+      <div className="flex flex-col leading-none">
         <span className={`font-display font-bold ${textSize} tracking-tight whitespace-nowrap`}>
-          Insure<span className="text-purple-600">One</span>
+          Insure<span className="text-htc-primary">One</span>
         </span>
-      )}
+        <span className="text-[8px] text-text-light font-medium tracking-wider mt-0.5">
+          POWERED BY HTC
+        </span>
+      </div>
     </Link>
   )
 }

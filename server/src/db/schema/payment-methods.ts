@@ -1,9 +1,9 @@
-import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core'
+import { sqliteTable, text, integer,} from 'drizzle-orm/sqlite-core'
 
 export const paymentMethods = sqliteTable('payment_methods', {
   id: text('id').primaryKey(),
   userId: text('user_id').notNull(),
-  type: text('type', { enum: ['credit', 'debit', 'ach', 'digital_wallet'] }).notNull().default('credit'),
+  type: text('type').notNull().default('credit'),
   bankName: text('bank_name').notNull(),
   lastFourDigits: text('last_four_digits').notNull(),
   expiryMonth: integer('expiry_month'),

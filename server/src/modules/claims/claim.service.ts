@@ -46,8 +46,32 @@ export async function getUserClaims(
   }
 
   const rows = await db
-    .select()
+    .select({
+      id: claims.id,
+      userId: claims.userId,
+      policyId: claims.policyId,
+      claimNumber: claims.claimNumber,
+      type: claims.type,
+      description: claims.description,
+      incidentDate: claims.incidentDate,
+      incidentLocation: claims.incidentLocation,
+      filedDate: claims.filedDate,
+      amountClaimed: claims.amountClaimed,
+      amountApproved: claims.amountApproved,
+      status: claims.status,
+      estimatedResolution: claims.estimatedResolution,
+      assignedAgentId: claims.assignedAgentId,
+      adjusterName: claims.adjusterName,
+      repairShop: claims.repairShop,
+      rentalCoverage: claims.rentalCoverage,
+      settlementMethod: claims.settlementMethod,
+      createdAt: claims.createdAt,
+      updatedAt: claims.updatedAt,
+      policyNumber: policies.policyNumber,
+      policyType: policies.type,
+    })
     .from(claims)
+    .leftJoin(policies, eq(claims.policyId, policies.id))
     .where(and(...conditions))
     .orderBy(desc(claims.createdAt));
 
@@ -56,6 +80,12 @@ export async function getUserClaims(
 
 export async function getClaimDetail(claimId: string, userId: string) {
   const claim = await verifyClaimOwnership(claimId, userId);
+
+  // Fetch policy type for this claim
+  const [policy] = await db
+    .select({ type: policies.type, policyNumber: policies.policyNumber })
+    .from(policies)
+    .where(eq(policies.id, claim.policyId));
 
   const steps = await db
     .select()
@@ -74,7 +104,7 @@ export async function getClaimDetail(claimId: string, userId: string) {
     .where(eq(claimNotes.claimId, claimId))
     .orderBy(desc(claimNotes.createdAt));
 
-  return { ...claim, steps, documents, notes };
+  return { ...claim, policyType: policy?.type ?? null, policyNumber: policy?.policyNumber ?? null, steps, documents, notes };
 }
 
 export async function fileClaim(userId: string, data: FileClaimBody) {

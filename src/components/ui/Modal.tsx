@@ -1,14 +1,23 @@
 import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { cn } from '@/lib/cn.ts'
+import { X } from 'lucide-react'
 
 interface ModalProps {
   isOpen: boolean
   onClose: () => void
   children: React.ReactNode
   title?: string
+  size?: 'sm' | 'md' | 'lg'
 }
 
-export default function Modal({ isOpen, onClose, children, title }: ModalProps) {
+const sizeClasses = {
+  sm: 'max-w-sm',
+  md: 'max-w-lg',
+  lg: 'max-w-2xl',
+}
+
+export default function Modal({ isOpen, onClose, children, title, size = 'md' }: ModalProps) {
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -37,22 +46,23 @@ export default function Modal({ isOpen, onClose, children, title }: ModalProps) 
             onClick={onClose}
           />
           <motion.div
-            className="relative bg-white rounded-lg shadow-xl w-full max-w-lg p-8 z-10"
+            className={cn(
+              'relative bg-white rounded-xl border border-gray-200 shadow-lg w-full p-6 z-10',
+              sizeClasses[size]
+            )}
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
           >
             {title && (
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-display font-bold">{title}</h2>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-htc-h5 font-display">{title}</h2>
                 <button
                   onClick={onClose}
-                  className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-text-muted"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 text-text-muted transition-colors"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M18 6L6 18M6 6l12 12" />
-                  </svg>
+                  <X size={18} />
                 </button>
               </div>
             )}

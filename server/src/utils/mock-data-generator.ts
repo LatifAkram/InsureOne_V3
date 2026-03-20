@@ -298,9 +298,7 @@ export async function generateUserMockData(userId: string, userName: string): Pr
     // -----------------------------------------------------------------------
     // 1. Determine which policy types to create (4-6, always auto + home)
     // -----------------------------------------------------------------------
-    const extraTypes = shuffle(rng, ['health', 'life', 'travel', 'bike', 'workers_comp'])
-    const numExtra = randInt(rng, 2, 4)
-    const policyTypes = ['auto', 'home', ...extraTypes.slice(0, numExtra)]
+    const policyTypes = ['auto', 'home']
 
     // We will collect generated IDs for cross-referencing
     const createdPolicies: { id: string; type: string; policyNumber: string; premium: number; status: string; validFrom: string; validUntil: string }[] = []
@@ -312,10 +310,8 @@ export async function generateUserMockData(userId: string, userName: string): Pr
       const pType = policyTypes[pi]
       const info = POLICY_TYPES[pType]
 
-      // Determine status – most active, 1 expired, maybe 1 pending
-      let status: 'active' | 'expired' | 'pending' | 'cancelled' | 'lapsed' = 'active'
-      if (pi === policyTypes.length - 1) status = 'expired'
-      if (pi === policyTypes.length - 2 && policyTypes.length >= 5) status = 'pending'
+      // Both auto and home are active
+      const status: 'active' | 'expired' | 'pending' | 'cancelled' | 'lapsed' = 'active'
 
       const premium = randInt(rng, info.premiumRange[0], info.premiumRange[1])
       const deductible = randInt(rng, info.deductibleRange[0], info.deductibleRange[1])
@@ -403,8 +399,11 @@ export async function generateUserMockData(userId: string, userName: string): Pr
     // 3. Endorsements (1-2 on random policies)
     // -----------------------------------------------------------------------
     const numEndorsements = randInt(rng, 1, 2)
-    const endorseTypes: Array<'add_coverage' | 'remove_coverage' | 'add_driver' | 'add_vehicle' | 'modify'> = [
+    const endorseTypesAuto: Array<'add_coverage' | 'remove_coverage' | 'add_driver' | 'add_vehicle' | 'modify'> = [
       'add_coverage', 'remove_coverage', 'add_driver', 'add_vehicle', 'modify',
+    ]
+    const endorseTypesHome: Array<'add_coverage' | 'remove_coverage' | 'modify'> = [
+      'add_coverage', 'remove_coverage', 'modify',
     ]
     const endorseDescs: Record<string, string> = {
       add_coverage: 'Request to add roadside assistance coverage',
@@ -415,7 +414,7 @@ export async function generateUserMockData(userId: string, userName: string): Pr
     }
     for (let i = 0; i < numEndorsements; i++) {
       const pol = pick(rng, createdPolicies)
-      const eType = pick(rng, endorseTypes)
+      const eType = pick(rng, pol.type === 'auto' ? endorseTypesAuto : endorseTypesHome)
       const eStatus: 'pending' | 'approved' = i === 0 ? 'pending' : 'approved'
       const effectiveDate = offsetDate(now, randInt(rng, 7, 30))
       const createdAt = offsetDate(now, -randInt(rng, 1, 30))
@@ -758,8 +757,8 @@ export async function generateUserMockData(userId: string, userName: string): Pr
     // -----------------------------------------------------------------------
     // 10. Quotes (3 per user – ready, converted, expired)
     // -----------------------------------------------------------------------
-    const quoteTypes = shuffle(rng, ['auto', 'home', 'health', 'life', 'travel', 'bike', 'workers_comp']).slice(0, 3)
-    const quoteStatuses: Array<'ready' | 'converted' | 'expired'> = ['ready', 'converted', 'expired']
+    const quoteTypes = ['auto', 'home']
+    const quoteStatuses: Array<'ready' | 'converted'> = ['ready', 'converted']
 
     const quotePricing: Record<string, { Basic: number; Standard: number; Premium: number }> = {
       auto:         { Basic:  80_000, Standard: 120_000, Premium: 180_000 },
@@ -778,7 +777,7 @@ export async function generateUserMockData(userId: string, userName: string): Pr
       Premium: ['Everything in Standard', 'Zero deductible option', 'New-for-old replacement', 'Personal injury protection', 'Dedicated claims agent'],
     }
 
-    for (let qi = 0; qi < 3; qi++) {
+    for (let qi = 0; qi < quoteTypes.length; qi++) {
       const qType = quoteTypes[qi] as string
       const qStatus = quoteStatuses[qi]
       const daysAgo = randInt(rng, qi * 5 + 1, qi * 10 + 15)

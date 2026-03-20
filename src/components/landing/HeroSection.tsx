@@ -17,21 +17,21 @@ const fadeUp = {
 
 /* ─── Customer Reviews Data ─── */
 const reviews = [
-  { name: 'Sarah M.', role: 'Auto Insurance', rating: 5, text: 'Saved $400 on my renewal. The AI agent made it effortless!', color: '#8B5CF6' },
-  { name: 'Raj P.', role: 'Health Plan', rating: 5, text: 'Claims settled in 48 hours. Absolutely incredible service.', color: '#3B82F6' },
-  { name: 'Emily T.', role: 'Home Insurance', rating: 5, text: 'Best insurance app I\'ve ever used. Clean, fast, reliable.', color: '#10B981' },
-  { name: 'David K.', role: 'Workers Comp', rating: 4, text: 'Managing policies for my team has never been this easy.', color: '#F59E0B' },
-  { name: 'Lisa W.', role: 'Auto Insurance', rating: 5, text: 'The QR scan feature to go mobile is genius!', color: '#EC4899' },
-  { name: 'Alex J.', role: 'Health Plan', rating: 5, text: 'ABHA card integration saved me hours at the hospital.', color: '#6366F1' },
-  { name: 'Priya S.', role: 'Home Insurance', rating: 5, text: 'Real-time alerts kept me ahead of every deadline.', color: '#14B8A6' },
-  { name: 'Marco R.', role: 'Auto Insurance', rating: 4, text: 'FASTag alerts have saved me from multiple fines.', color: '#F97316' },
+  { name: 'Sarah M.', role: 'Auto Insurance', rating: 5, text: 'Saved $400 on my renewal. The AI agent made it effortless!', color: '#2F2960' },
+  { name: 'Raj P.', role: 'Health Plan', rating: 5, text: 'Claims settled in 48 hours. Absolutely incredible service.', color: '#50A9D3' },
+  { name: 'Emily T.', role: 'Home Insurance', rating: 5, text: 'Best insurance app I\'ve ever used. Clean, fast, reliable.', color: '#EF7C31' },
+  { name: 'David K.', role: 'Workers Comp', rating: 4, text: 'Managing policies for my team has never been this easy.', color: '#F4D23B' },
+  { name: 'Lisa W.', role: 'Auto Insurance', rating: 5, text: 'The QR scan feature to go mobile is genius!', color: '#A25CCC' },
+  { name: 'Alex J.', role: 'Health Plan', rating: 5, text: 'ABHA card integration saved me hours at the hospital.', color: '#388FCD' },
+  { name: 'Priya S.', role: 'Home Insurance', rating: 5, text: 'Real-time alerts kept me ahead of every deadline.', color: '#F357F6' },
+  { name: 'Marco R.', role: 'Auto Insurance', rating: 4, text: 'FASTag alerts have saved me from multiple fines.', color: '#EF7C31' },
 ]
 
 function StarRating({ count }: { count: number }) {
   return (
     <div className="flex gap-0.5">
       {Array.from({ length: 5 }).map((_, i) => (
-        <svg key={i} width="12" height="12" viewBox="0 0 24 24" fill={i < count ? '#F59E0B' : '#E2E8F0'} stroke="none">
+        <svg key={i} width="12" height="12" viewBox="0 0 24 24" fill={i < count ? '#F4D23B' : '#E2E8F0'} stroke="none">
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
         </svg>
       ))}
@@ -93,7 +93,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
         >
-          <h1 className="font-display text-[32px] md:text-[40px] lg:text-[56px] leading-[1.1] font-bold mb-6 tracking-tight">
+          <h1 className="font-display text-htc-h3 md:text-htc-h2 lg:text-htc-h1 mb-6 tracking-tight">
             Have an award-winning<br />insurer by your side
           </h1>
         </motion.div>
@@ -125,7 +125,7 @@ export default function HeroSection() {
           </motion.div>
           <motion.button
             variants={fadeUp}
-            className="md:hidden bg-[#111] text-white px-6 py-3 rounded-full text-sm font-semibold hover:shadow-lg transition-all"
+            className="md:hidden bg-htc-btn text-white px-6 py-3 rounded-lg text-sm font-semibold hover:bg-htc-btn-hover hover:shadow-lg transition-all"
             onClick={() => setQrOpen(true)}
           >
             Get the app

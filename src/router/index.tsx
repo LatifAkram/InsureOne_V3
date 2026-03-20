@@ -1,12 +1,10 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
-import LandingLayout from '@/components/layout/LandingLayout.tsx'
 import DashboardLayout from '@/components/layout/DashboardLayout.tsx'
 import AgentDashboardLayout from '@/components/agent/AgentDashboardLayout.tsx'
 import { AuthGuard } from './guards.tsx'
 import { AgentGuard } from './guards.tsx'
 
-const LandingPage = lazy(() => import('@/pages/LandingPage.tsx'))
 const LoginPage = lazy(() => import('@/pages/LoginPage.tsx'))
 const RegisterPage = lazy(() => import('@/pages/RegisterPage.tsx'))
 const DashboardPage = lazy(() => import('@/pages/DashboardPage.tsx'))
@@ -18,7 +16,7 @@ function SuspenseWrapper({ children }: { children: React.ReactNode }) {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-app">
-          <span className="w-8 h-8 border-3 border-purple-500 border-t-transparent rounded-full animate-spin" />
+          <span className="w-8 h-8 border-3 border-[#EFF0FC]0 border-t-transparent rounded-full animate-spin" />
         </div>
       }
     >
@@ -30,17 +28,7 @@ function SuspenseWrapper({ children }: { children: React.ReactNode }) {
 export const router = createBrowserRouter([
   {
     path: '/',
-    element: <LandingLayout />,
-    children: [
-      {
-        index: true,
-        element: (
-          <SuspenseWrapper>
-            <LandingPage />
-          </SuspenseWrapper>
-        ),
-      },
-    ],
+    element: <Navigate to="/login" replace />,
   },
   {
     path: '/login',

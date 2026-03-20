@@ -22,10 +22,13 @@ const statusBadge: Record<ClaimStatus, 'success' | 'warning' | 'info' | 'error' 
 }
 
 const filterTabs = [
-  { key: '', label: 'All' },
+  { key: 'all', label: 'All' },
   { key: 'active', label: 'Active' },
   { key: 'closed', label: 'Closed' },
 ]
+
+const activeStatuses = ['reported', 'review', 'estimation', 'approved']
+const closedStatuses = ['closed', 'denied', 'paid']
 
 export default function ClaimCenterTab() {
   const [claims, setClaims] = useState<Claim[]>([])
@@ -33,15 +36,13 @@ export default function ClaimCenterTab() {
   const [error, setError] = useState<string | null>(null)
   const [fnolOpen, setFnolOpen] = useState(false)
   const [selectedClaimId, setSelectedClaimId] = useState<string | null>(null)
-  const [statusFilter, setStatusFilter] = useState('')
+  const [statusFilter, setStatusFilter] = useState('all')
 
   const fetchClaims = async () => {
     try {
       setLoading(true)
       setError(null)
-      const filters: { status?: string } = {}
-      if (statusFilter) filters.status = statusFilter
-      const res = await claimsApi.list(filters)
+      const res = await claimsApi.list({})
       setClaims(res.claims)
     } catch (err) {
       setError((err as Error).message || 'Failed to load claims')
@@ -52,7 +53,11 @@ export default function ClaimCenterTab() {
 
   useEffect(() => {
     fetchClaims()
-  }, [statusFilter])
+  }, [])
+
+  const filteredClaims = statusFilter === 'all' ? claims
+    : statusFilter === 'active' ? claims.filter(c => activeStatuses.includes(c.status))
+    : claims.filter(c => closedStatuses.includes(c.status))
 
   if (selectedClaimId) {
     return (
@@ -75,7 +80,7 @@ export default function ClaimCenterTab() {
         </div>
         <button
           onClick={() => setFnolOpen(true)}
-          className="inline-flex items-center gap-2 bg-black text-white px-5 py-2.5 rounded-lg text-sm font-semibold shadow-sm hover:bg-red-600 transition-colors"
+          className="inline-flex items-center gap-2 bg-htc-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold shadow-sm hover:bg-htc-primary-dark transition-colors"
         >
           <Activity size={16} />
           File New Claim
@@ -90,7 +95,7 @@ export default function ClaimCenterTab() {
             className={cn(
               'px-4 py-2 rounded-md text-xs font-semibold transition-all duration-300',
               statusFilter === tab.key
-                ? 'bg-white text-purple-700 shadow-sm border border-white/80'
+                ? 'bg-white text-htc-btn-hover shadow-sm border border-white/80'
                 : 'text-gray-500 hover:bg-white/40 hover:text-gray-900'
             )}
           >
@@ -101,22 +106,22 @@ export default function ClaimCenterTab() {
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <Spinner size="md" className="text-purple-600" />
+          <Spinner size="md" className="text-htc-primary" />
         </div>
       ) : error ? (
         <div className="text-center py-20">
           <p className="text-red-500 font-medium">{error}</p>
-          <button onClick={fetchClaims} className="mt-4 text-sm font-semibold text-purple-600">
+          <button onClick={fetchClaims} className="mt-4 text-sm font-semibold text-htc-primary">
             Retry
           </button>
         </div>
-      ) : claims.length === 0 ? (
+      ) : filteredClaims.length === 0 ? (
         <Card className="text-center py-12">
           <p className="text-text-muted">No claims found.</p>
         </Card>
       ) : (
         <div className="space-y-4 pb-12">
-          {claims.map((claim, idx) => (
+          {filteredClaims.map((claim, idx) => (
             <motion.div
               key={claim.id}
               initial={{ opacity: 0, y: 20 }}
@@ -143,6 +148,14 @@ export default function ClaimCenterTab() {
                         </Badge>
                       </div>
                       <p className="text-[11px] font-medium text-gray-500 flex flex-wrap items-center gap-1.5">
+                        {claim.policyType && (
+                          <>
+                            <span className={cn('px-1.5 py-0.5 rounded text-[10px] font-bold', claim.policyType === 'auto' ? 'bg-blue-50 text-blue-600' : 'bg-green-50 text-green-600')}>
+                              {claim.policyType === 'auto' ? 'Auto' : 'Home'}
+                            </span>
+                            <span className="text-gray-300">&bull;</span>
+                          </>
+                        )}
                         <span className="capitalize">{claim.type}</span>
                         <span className="text-gray-300">&bull;</span>
                         <span>Filed {formatDate(claim.filedDate)}</span>

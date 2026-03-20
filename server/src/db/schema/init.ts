@@ -1,15 +1,16 @@
 import Database from 'better-sqlite3'
-import { env } from '../../config/env.js'
-import { mkdirSync } from 'fs'
-import { dirname } from 'path'
+import path from 'path'
+import { fileURLToPath } from 'url'
+import { logger } from '../../utils/logger.js'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const dbPath = path.resolve(__dirname, '../../../insureone.db')
 
 export async function initDatabase() {
-  mkdirSync(dirname(env.DATABASE_URL), { recursive: true })
-  const sqlite = new Database(env.DATABASE_URL)
-  sqlite.pragma('journal_mode = WAL')
-  sqlite.pragma('foreign_keys = ON')
+  const db = new Database(dbPath)
+  db.pragma('journal_mode = WAL')
 
-  sqlite.exec(`
+  db.exec(`
     CREATE TABLE IF NOT EXISTS users (
       id TEXT PRIMARY KEY,
       email TEXT UNIQUE,
@@ -74,6 +75,26 @@ export async function initDatabase() {
       valid_until TEXT NOT NULL,
       auto_renew INTEGER DEFAULT 1,
       icon TEXT,
+      insured_name TEXT,
+      insured_phone TEXT,
+      insured_email TEXT,
+      insured_address TEXT,
+      insured_city TEXT,
+      insured_county TEXT,
+      insured_state TEXT,
+      insured_ssn TEXT,
+      term_type TEXT,
+      multi_policy INTEGER DEFAULT 0,
+      additional_named_insureds TEXT,
+      drivers_json TEXT,
+      vehicles_json TEXT,
+      pa_coverages_json TEXT,
+      risk_analysis_json TEXT,
+      dwelling_json TEXT,
+      protection_json TEXT,
+      construction_json TEXT,
+      home_coverages_json TEXT,
+      watercraft_json TEXT,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
@@ -130,6 +151,13 @@ export async function initDatabase() {
       repair_shop TEXT,
       rental_coverage TEXT,
       settlement_method TEXT,
+      exposures_json TEXT,
+      claimant_type TEXT,
+      claimant_name TEXT,
+      claimant_phone TEXT,
+      claimant_address TEXT,
+      injury_description TEXT,
+      injury_incident_overview TEXT,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
@@ -175,6 +203,8 @@ export async function initDatabase() {
       status TEXT NOT NULL DEFAULT 'pending',
       payment_method_id TEXT,
       transaction_ref TEXT,
+      payer TEXT,
+      gross_amount_paid INTEGER,
       created_at TEXT NOT NULL
     );
 
@@ -268,5 +298,6 @@ export async function initDatabase() {
     );
   `)
 
-  sqlite.close()
+  db.close()
+  logger.info('SQLite database initialized successfully')
 }

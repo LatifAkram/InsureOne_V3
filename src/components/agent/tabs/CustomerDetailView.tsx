@@ -14,7 +14,7 @@ interface CustomerDetailViewProps {
 
 const Spinner = () => (
   <div className="flex items-center justify-center py-12">
-    <span className="w-8 h-8 border-3 border-purple-500 border-t-transparent rounded-full animate-spin" />
+    <span className="w-8 h-8 border-3 border-[#EFF0FC]0 border-t-transparent rounded-full animate-spin" />
   </div>
 )
 
@@ -102,7 +102,7 @@ export default function CustomerDetailView({ customerId, onBack }: CustomerDetai
 
         <Card>
           <div className="flex items-start gap-4">
-            <div className="w-14 h-14 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold text-xl shrink-0">
+            <div className="w-14 h-14 rounded-full bg-[#D6D3F0] flex items-center justify-center text-htc-primary font-bold text-xl shrink-0">
               {customer.name.charAt(0).toUpperCase()}
             </div>
             <div className="flex-1">

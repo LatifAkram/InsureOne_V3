@@ -14,13 +14,8 @@ import { Car, Home, HeartPulse, Heart, Plane, Bike, Briefcase, ChevronRight } fr
 import QuoteDetailView from './QuoteDetailView.tsx'
 
 const insuranceTypes = [
-  { value: 'auto', label: 'Auto Insurance', icon: <Car size={24} className="text-blue-500" strokeWidth={2} /> },
-  { value: 'home', label: 'Home Insurance', icon: <Home size={24} className="text-orange-500" strokeWidth={2} /> },
-  { value: 'health', label: 'Health Insurance', icon: <HeartPulse size={24} className="text-pink-500" strokeWidth={2} /> },
-  { value: 'life', label: 'Life Insurance', icon: <Heart size={24} className="text-emerald-500" strokeWidth={2} /> },
-  { value: 'travel', label: 'Travel Insurance', icon: <Plane size={24} className="text-sky-500" strokeWidth={2} /> },
-  { value: 'bike', label: 'Bike Insurance', icon: <Bike size={24} className="text-indigo-500" strokeWidth={2} /> },
-  { value: 'workers_comp', label: 'Workers Comp', icon: <Briefcase size={24} className="text-amber-500" strokeWidth={2} /> },
+  { value: 'auto', label: 'Auto Insurance', icon: <Car size={24} className="text-htc-primary" strokeWidth={2} /> },
+  { value: 'home', label: 'Home Insurance', icon: <Home size={24} className="text-htc-blue" strokeWidth={2} /> },
 ]
 
 const quoteStatusBadge: Record<string, 'success' | 'warning' | 'info' | 'neutral' | 'error'> = {
@@ -34,7 +29,7 @@ const quoteStatusBadge: Record<string, 'success' | 'warning' | 'info' | 'neutral
 const planColors: Record<string, { border: string; bg: string; accent: string }> = {
   Basic: { border: 'border-gray-200', bg: 'bg-gray-50', accent: 'text-gray-700' },
   Standard: { border: 'border-blue-200', bg: 'bg-blue-50', accent: 'text-blue-700' },
-  Premium: { border: 'border-purple-200', bg: 'bg-purple-50', accent: 'text-purple-700' },
+  Premium: { border: 'border-[#B8B2E0]', bg: 'bg-[#EFF0FC]', accent: 'text-htc-btn-hover' },
 }
 
 export default function QuotesTab() {
@@ -163,7 +158,7 @@ export default function QuotesTab() {
                 className={cn(
                   'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold',
                   wizardStep > s && 'bg-green-500 text-white',
-                  wizardStep === s && 'bg-purple-600 text-white',
+                  wizardStep === s && 'bg-htc-primary text-white',
                   wizardStep < s && 'bg-gray-100 text-text-light'
                 )}
               >
@@ -199,8 +194,8 @@ export default function QuotesTab() {
                 key={t.value}
                 onClick={() => handleSelectType(t.value)}
                 className={cn(
-                  'text-center hover:shadow-lg border border-transparent hover:border-purple-200 transition-all duration-300 cursor-pointer group bg-white/60 backdrop-blur-md',
-                  selectedType === t.value && 'ring-2 ring-purple-500 border-purple-200 bg-purple-50/80 shadow-md'
+                  'text-center hover:shadow-lg border border-transparent hover:border-[#B8B2E0] transition-all duration-300 cursor-pointer group bg-white/60 backdrop-blur-md',
+                  selectedType === t.value && 'ring-2 ring-[#EFF0FC]0 border-[#B8B2E0] bg-[#EFF0FC]/80 shadow-md'
                 )}
               >
                 <div className="flex justify-center mb-4 transform group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-300">{t.icon}</div>
@@ -278,7 +273,7 @@ export default function QuotesTab() {
                 return (
                   <Card
                     key={plan.id}
-                    className={cn('relative border-2', colors.border, plan.recommended && 'ring-2 ring-purple-500')}
+                    className={cn('relative border-2', colors.border, plan.recommended && 'ring-2 ring-[#EFF0FC]0')}
                   >
                     {plan.recommended && (
                       <div className="absolute -top-3 left-1/2 -translate-x-1/2">
@@ -363,7 +358,7 @@ export default function QuotesTab() {
         </div>
         <button
           onClick={handleStartWizard}
-          className="bg-black text-white px-6 py-2.5 rounded-lg text-sm font-semibold shadow-sm hover:bg-purple-700 transition-colors"
+          className="bg-htc-primary text-white px-6 py-2.5 rounded-lg text-sm font-semibold shadow-sm hover:bg-htc-primary-dark transition-colors"
         >
           Start Quote Wizard
         </button>
@@ -371,19 +366,19 @@ export default function QuotesTab() {
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <Spinner size="md" className="text-purple-600" />
+          <Spinner size="md" className="text-htc-primary" />
         </div>
       ) : error ? (
         <div className="text-center py-20">
           <p className="text-red-500 font-medium">{error}</p>
-          <button onClick={fetchQuotes} className="mt-4 text-sm font-semibold text-purple-600">
+          <button onClick={fetchQuotes} className="mt-4 text-sm font-semibold text-htc-primary">
             Retry
           </button>
         </div>
       ) : quotes.length === 0 ? (
         <Card className="text-center py-16">
-          <div className="w-16 h-16 rounded-2xl bg-purple-50 flex items-center justify-center mx-auto mb-4">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" strokeWidth="2">
+          <div className="w-16 h-16 rounded-2xl bg-[#EFF0FC] flex items-center justify-center mx-auto mb-4">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2F2960" strokeWidth="2">
               <circle cx="12" cy="12" r="10" />
               <polyline points="12 6 12 12 16 14" />
             </svg>
@@ -394,7 +389,7 @@ export default function QuotesTab() {
           </p>
           <button
             onClick={handleStartWizard}
-            className="bg-purple-600 text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-purple-700 transition-colors"
+            className="bg-htc-primary text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-htc-btn-hover transition-colors"
           >
             Start Quote Wizard
           </button>
@@ -412,8 +407,8 @@ export default function QuotesTab() {
               >
                 <div
                   onClick={() => setSelectedQuoteId(quote.id)}
-                  className="group relative bg-white/60 backdrop-blur-md border border-white/60 hover:bg-white/90 hover:border-purple-200 hover:shadow-sm transition-all duration-300 rounded-2xl overflow-hidden flex flex-col h-full cursor-pointer">
-                  <div className="absolute inset-0 bg-gradient-to-b from-purple-500/[0.03] to-white/0 group-hover:from-purple-500/[0.08] transition-colors duration-300" />
+                  className="group relative bg-white/60 backdrop-blur-md border border-white/60 hover:bg-white/90 hover:border-[#B8B2E0] hover:shadow-sm transition-all duration-300 rounded-2xl overflow-hidden flex flex-col h-full cursor-pointer">
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#EFF0FC]0/[0.03] to-white/0 group-hover:from-[#EFF0FC]0/[0.08] transition-colors duration-300" />
                   <div className="p-5 relative z-10 flex-1 flex flex-col">
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-3">
@@ -455,7 +450,7 @@ export default function QuotesTab() {
                             </svg>
                           </div>
                         )}
-                        <ChevronRight size={16} className="text-gray-300 group-hover:text-purple-400 group-hover:translate-x-0.5 transition-all" />
+                        <ChevronRight size={16} className="text-gray-300 group-hover:text-htc-primary group-hover:translate-x-0.5 transition-all" />
                       </div>
                     </div>
                   </div>

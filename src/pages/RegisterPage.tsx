@@ -192,7 +192,7 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          <Button type="submit" loading={loading} className="w-full !rounded-xl !py-3 !bg-[#111]">
+          <Button type="submit" loading={loading} className="w-full !rounded-xl !py-3">
             Create Account
           </Button>
         </form>
@@ -201,7 +201,7 @@ export default function RegisterPage() {
           Already have an account?{' '}
           <button
             onClick={() => navigate('/login')}
-            className="text-purple-600 font-semibold hover:text-purple-700"
+            className="text-htc-primary font-semibold hover:text-htc-btn-hover"
           >
             Sign in
           </button>

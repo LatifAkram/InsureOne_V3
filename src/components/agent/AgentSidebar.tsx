@@ -64,7 +64,7 @@ export default function AgentSidebar() {
           <div className="flex flex-col items-center gap-2">
             <Logo size="sm" linkTo="/agent/home" hideText={sidebarMinimized && !isMobile} />
             {(!sidebarMinimized || isMobile) && (
-              <span className="text-[10px] font-semibold text-purple-600 bg-purple-50 px-1.5 py-0.5 rounded-full uppercase tracking-wider">
+              <span className="text-[10px] font-semibold text-htc-primary bg-[#EFF0FC] px-1.5 py-0.5 rounded-full uppercase tracking-wider">
                 Agent
               </span>
             )}
@@ -91,7 +91,7 @@ export default function AgentSidebar() {
                     'w-full flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200',
                     sidebarMinimized && !isMobile ? 'justify-center' : 'gap-3',
                     tab === item.id
-                      ? 'bg-purple-50 text-purple-600'
+                      ? 'bg-[#EFF0FC] text-htc-primary'
                       : 'text-text-muted hover:bg-gray-50 hover:text-text-main'
                   )}
                 >

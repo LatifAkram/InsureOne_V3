@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//e/insurance_Demo/insureone/src/**)",
+      "Read(//e/insurance_Demo/insureone/**)",
+      "Bash(find /e/insurance_Demo/insureone -type f -name *.json -o -name *.env* -o -name *.ts -o -name *.js -o -name docker* -o -name Dockerfile*)",
+      "Bash(find /e/insurance_Demo/insureone -type f \\\\\\(-name *.mp4 -o -name *.webm -o -name *.mov -o -name *.avi -o -name *.mkv \\\\\\))"
+    ]
+  }
+}

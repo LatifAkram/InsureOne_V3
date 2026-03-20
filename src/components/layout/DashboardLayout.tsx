@@ -13,10 +13,10 @@ export default function DashboardLayout() {
   return (
     <>
       <div className="fixed inset-0 -z-[3] bg-app" />
-      <div className="fixed top-[-10%] left-[-5%] w-[50%] h-[50%] rounded-full bg-purple-400/20 blur-[120px] pointer-events-none" />
-      <div className="fixed bottom-[-10%] right-[-5%] w-[50%] h-[50%] rounded-full bg-blue-400/20 blur-[120px] pointer-events-none" />
+      <div className="fixed top-[-10%] left-[-5%] w-[50%] h-[50%] rounded-full bg-htc-purple/20 blur-[120px] pointer-events-none" />
+      <div className="fixed bottom-[-10%] right-[-5%] w-[50%] h-[50%] rounded-full bg-htc-blue/20 blur-[120px] pointer-events-none" />
       <div className="fixed inset-0 -z-[1] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay" />
-      <div className="min-h-screen flex selection:bg-purple-200 selection:text-purple-900 overflow-hidden">
+      <div className="min-h-screen flex selection:bg-[#B8B2E0] selection:text-htc-primary overflow-hidden">
         <Sidebar />
         <main className={cn("flex-1 flex flex-col min-h-screen transition-all duration-300", sidebarMinimized ? "md:ml-[80px]" : "md:ml-[260px]")}>
           <TopHeader />

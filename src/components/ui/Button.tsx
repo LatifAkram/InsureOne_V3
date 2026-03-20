@@ -14,19 +14,19 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || loading}
         className={cn(
-          'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-300 ease-smooth rounded-full',
+          'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-300 ease-smooth rounded-lg',
           {
-            'bg-text-main text-white hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0': variant === 'primary',
-            'bg-purple-600 text-white hover:bg-purple-700 hover:-translate-y-0.5': variant === 'secondary',
-            'text-purple-600 hover:text-purple-700 bg-transparent': variant === 'text',
-            'bg-transparent hover:bg-gray-100 text-text-muted': variant === 'ghost',
+            'bg-htc-btn text-white hover:bg-htc-btn-hover hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0': variant === 'primary',
+            'bg-transparent text-htc-btn border-2 border-htc-btn hover:bg-htc-btn-secondary-hover hover:-translate-y-0.5': variant === 'secondary',
+            'text-htc-btn hover:text-htc-btn-hover bg-transparent': variant === 'text',
+            'bg-transparent hover:bg-htc-grey-1 text-text-muted': variant === 'ghost',
           },
           {
             'px-4 py-2 text-sm': size === 'sm',
             'px-5 py-2.5 text-sm': size === 'md',
             'px-6 py-3 text-base': size === 'lg',
           },
-          'disabled:opacity-50 disabled:cursor-not-allowed',
+          'disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-htc-btn-disabled disabled:text-text-muted',
           className
         )}
         {...props}

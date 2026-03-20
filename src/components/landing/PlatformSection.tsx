@@ -4,9 +4,9 @@ const platforms = [
   {
     title: 'Policy',
     description: 'End-to-end policy management with AI-driven underwriting and seamless renewals.',
-    color: '#8B5CF6',
+    color: '#A25CCC',
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" strokeWidth="2">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A25CCC" strokeWidth="2">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" />
       </svg>
     ),
@@ -14,9 +14,9 @@ const platforms = [
   {
     title: 'Billing',
     description: 'Flexible payment plans, automated invoicing, and transparent transaction tracking.',
-    color: '#3B82F6',
+    color: '#50A9D3',
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="2">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#50A9D3" strokeWidth="2">
         <rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" />
       </svg>
     ),
@@ -24,9 +24,9 @@ const platforms = [
   {
     title: 'Claim',
     description: 'Instant FNOL processing, intelligent routing, and rapid claim settlements.',
-    color: '#10B981',
+    color: '#EF7C31',
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EF7C31" strokeWidth="2">
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
       </svg>
     ),
@@ -35,7 +35,7 @@ const platforms = [
 
 export default function PlatformSection() {
   return (
-    <section className="relative py-24 px-5 bg-[#0f172a] overflow-hidden" id="platform-section">
+    <section className="relative py-24 px-5 bg-htc-primary-dark overflow-hidden" id="platform-section">
       <video
         src="/videos/platform-bg.mp4"
         autoPlay
@@ -53,9 +53,9 @@ export default function PlatformSection() {
           <span className="inline-block bg-white/10 text-white/80 text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
             Enterprise Grade
           </span>
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-white mb-4">
+          <h2 className="font-display text-htc-h3 md:text-htc-h2 text-white mb-4">
             Powered by{' '}
-            <span className="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-htc-purple to-htc-blue bg-clip-text text-transparent">
               InsureOne
             </span>
           </h2>

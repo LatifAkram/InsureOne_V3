@@ -13,7 +13,7 @@ import type { Claim, ClaimNote, ClaimStep, ClaimDocument } from '@/types/index.t
 
 const Spinner = () => (
   <div className="flex items-center justify-center py-12">
-    <span className="w-8 h-8 border-3 border-purple-500 border-t-transparent rounded-full animate-spin" />
+    <span className="w-8 h-8 border-3 border-[#EFF0FC]0 border-t-transparent rounded-full animate-spin" />
   </div>
 )
 
@@ -205,7 +205,7 @@ export default function AgentClaimsTab() {
             className={cn(
               'px-4 py-2 rounded-md text-sm font-medium transition-all duration-200',
               statusFilter === tab.id
-                ? 'bg-white text-purple-600 shadow-sm'
+                ? 'bg-white text-htc-primary shadow-sm'
                 : 'text-text-muted hover:text-text-main'
             )}
           >
@@ -247,7 +247,7 @@ export default function AgentClaimsTab() {
                           onClick={() => selectClaim(claim)}
                           className={cn(
                             'border-b border-gray-50 last:border-0 hover:bg-gray-50 cursor-pointer transition-colors',
-                            selectedClaim?.id === claim.id && 'bg-purple-50'
+                            selectedClaim?.id === claim.id && 'bg-[#EFF0FC]'
                           )}
                         >
                           <td className="px-6 py-4 font-medium">{claim.claimNumber}</td>
@@ -298,7 +298,7 @@ export default function AgentClaimsTab() {
 
                 {detailLoading ? (
                   <div className="flex justify-center py-4">
-                    <span className="w-6 h-6 border-2 border-purple-500 border-t-transparent rounded-full animate-spin" />
+                    <span className="w-6 h-6 border-2 border-[#EFF0FC]0 border-t-transparent rounded-full animate-spin" />
                   </div>
                 ) : (
                   <div className="space-y-3 text-sm">
@@ -483,7 +483,7 @@ export default function AgentClaimsTab() {
                               className={cn(
                                 'w-3 h-3 rounded-full shrink-0',
                                 step.status === 'completed' && 'bg-green-500',
-                                step.status === 'active' && 'bg-purple-500',
+                                step.status === 'active' && 'bg-[#EFF0FC]0',
                                 step.status === 'pending' && 'bg-gray-300'
                               )}
                             />

@@ -36,6 +36,7 @@ export interface Claim {
   description: string
   policyId: string
   policyNumber?: string
+  policyType?: string
   filedDate: string
   incidentDate?: string
   incidentLocation?: string

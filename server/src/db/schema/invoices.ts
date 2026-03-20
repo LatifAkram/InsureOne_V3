@@ -10,7 +10,7 @@ export const invoices = sqliteTable('invoices', {
   total: integer('total').notNull(),
   dueDate: text('due_date').notNull(),
   paidDate: text('paid_date'),
-  status: text('status', { enum: ['draft', 'sent', 'paid', 'overdue', 'cancelled'] }).notNull().default('sent'),
-  items: text('items'), // JSON string
+  status: text('status').notNull().default('sent'),
+  items: text('items'),
   createdAt: text('created_at').notNull().$defaultFn(() => new Date().toISOString()),
 })

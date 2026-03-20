@@ -56,7 +56,7 @@ const sidePanelData: Record<DeviceType, { left: PanelData; right: PanelData }> =
       title: 'Real-time insights\nfor your vehicles',
       cards: [
         { icon: icons.lock, text: 'Check and pay\ntraffic fines' },
-        { icon: icons.fastag, text: 'FASTag low\nbalance alerts', activeColor: '#10B981' },
+        { icon: icons.fastag, text: 'FASTag low\nbalance alerts', activeColor: '#EF7C31' },
         { icon: icons.calendar, text: 'PUCC expiry\nreminders' },
       ],
       graphic: { type: 'image', src: 'car', gradient: 'rgba(16, 185, 129, 0.15)' },
@@ -66,7 +66,7 @@ const sidePanelData: Record<DeviceType, { left: PanelData; right: PanelData }> =
       cards: [
         { icon: icons.heartbeat, text: 'Emergency\nservices' },
         { icon: icons.card, text: 'Create\nABHA cards' },
-        { icon: icons.heart, text: 'Analyse\nhealth policy', activeColor: '#EC4899' },
+        { icon: icons.heart, text: 'Analyse\nhealth policy', activeColor: '#A25CCC' },
       ],
       graphic: { type: 'image', src: 'health', gradient: 'rgba(236, 72, 153, 0.1)' },
     },
@@ -76,7 +76,7 @@ const sidePanelData: Record<DeviceType, { left: PanelData; right: PanelData }> =
       title: 'Lightning fast\nclaim tracking',
       cards: [
         { icon: icons.camera, text: 'AI damage\nscanning' },
-        { icon: icons.pulse, text: 'Live claim\nstatus', activeColor: '#3B82F6' },
+        { icon: icons.pulse, text: 'Live claim\nstatus', activeColor: '#50A9D3' },
         { icon: icons.chat, text: 'Direct agent\nchat' },
       ],
       graphic: { type: 'none' },
@@ -94,7 +94,7 @@ const sidePanelData: Record<DeviceType, { left: PanelData; right: PanelData }> =
     left: {
       title: 'Enterprise core\nmetrics',
       cards: [
-        { icon: icons.barChart, text: 'Live portfolio\nanalytics', activeColor: '#8B5CF6' },
+        { icon: icons.barChart, text: 'Live portfolio\nanalytics', activeColor: '#2F2960' },
         { icon: icons.users, text: 'Manage family\nplans' },
         { icon: icons.heartbeat, text: 'Risk profile\ntracking' },
       ],
@@ -220,19 +220,19 @@ function IOSContent() {
           </div>
           <span className="bg-green-50 text-green-500 text-[10px] font-semibold px-2 py-0.5 rounded-full">Active</span>
         </div>
-        <div className="bg-purple-50 rounded-lg p-3 mt-2">
+        <div className="bg-[#EFF0FC] rounded-lg p-3 mt-2">
           <div className="flex justify-between text-xs mb-1">
             <span className="text-gray-500">Renewal</span>
             <span className="font-semibold">24 days left</span>
           </div>
-          <div className="w-full bg-purple-200 rounded-full h-1.5 mt-1 overflow-hidden">
-            <div className="bg-purple-500 h-1.5 rounded-full" style={{ animation: 'fillBar 1.5s ease-out 0.4s both' }} />
+          <div className="w-full bg-[#B8B2E0] rounded-full h-1.5 mt-1 overflow-hidden">
+            <div className="bg-[#EFF0FC]0 h-1.5 rounded-full" style={{ animation: 'fillBar 1.5s ease-out 0.4s both' }} />
           </div>
         </div>
       </motion.div>
       <div className="flex-1" />
       <motion.button
-        className="w-full bg-[#111] text-white text-sm font-semibold py-3 rounded-xl hover:bg-[#222] transition-colors"
+        className="w-full bg-htc-btn text-white text-sm font-semibold py-3 rounded-lg hover:bg-htc-btn-hover transition-colors"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.35 }}
@@ -301,13 +301,13 @@ function WebContent() {
       <div className="flex flex-1 min-h-0">
         <div className="w-14 bg-gray-50 border-r border-gray-100 p-2 space-y-2 shrink-0">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className={cn('w-full aspect-square rounded', i === 0 ? 'bg-purple-200' : 'bg-gray-200')} />
+            <div key={i} className={cn('w-full aspect-square rounded', i === 0 ? 'bg-[#B8B2E0]' : 'bg-gray-200')} />
           ))}
         </div>
         <div className="flex-1 p-4 overflow-hidden">
           <div className="h-2.5 w-28 bg-gray-200 rounded mb-4" />
           <div className="grid grid-cols-3 gap-2 mb-4">
-            {['bg-purple-100', 'bg-blue-100', 'bg-green-100'].map((bg, i) => (
+            {['bg-[#D6D3F0]', 'bg-blue-100', 'bg-green-100'].map((bg, i) => (
               <motion.div
                 key={i}
                 className={`${bg} rounded-lg p-3 h-14 flex items-end`}
@@ -325,7 +325,7 @@ function WebContent() {
               {[60, 80, 45, 90, 70, 55, 85, 65].map((h, i) => (
                 <div
                   key={i}
-                  className="flex-1 bg-purple-300 rounded-t origin-bottom"
+                  className="flex-1 bg-htc-purple-light rounded-t origin-bottom"
                   style={{
                     height: `${h}%`,
                     animation: `growBar 0.5s ease-out ${0.2 + i * 0.06}s both`,
@@ -346,7 +346,7 @@ function DeviceNotch({ device }: { device: DeviceType }) {
   if (device === 'web') return null
   return (
     <motion.div
-      className="absolute top-0 left-1/2 bg-[#111] z-20"
+      className="absolute top-0 left-1/2 bg-htc-primary-dark z-20"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -388,7 +388,7 @@ export default function AppShowcase() {
           </motion.p>
           <motion.a
             href="#"
-            className="inline-block bg-[#111] text-white px-6 py-3 rounded-full font-semibold text-sm hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 mb-8"
+            className="inline-block bg-htc-btn text-white px-6 py-3 rounded-lg font-semibold text-sm hover:bg-htc-btn-hover hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 mb-8"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -436,7 +436,7 @@ export default function AppShowcase() {
           {/* Device Mockup — centered vertically */}
           <div className="flex items-center justify-center shrink-0">
             <motion.div
-              className="bg-[#111] p-2 shadow-[0_30px_60px_rgba(0,0,0,0.18)] relative overflow-hidden"
+              className="bg-htc-primary-dark p-2 shadow-[0_30px_60px_rgba(0,0,0,0.18)] relative overflow-hidden"
               animate={{
                 width: frame.w,
                 height: frame.h,
@@ -482,7 +482,7 @@ export default function AppShowcase() {
         <div className="lg:hidden flex flex-col items-center gap-6">
           {/* Device */}
           <motion.div
-            className="bg-[#111] p-2 shadow-[0_30px_60px_rgba(0,0,0,0.18)] relative overflow-hidden"
+            className="bg-htc-primary-dark p-2 shadow-[0_30px_60px_rgba(0,0,0,0.18)] relative overflow-hidden"
             animate={{
               width: Math.min(frame.w, 300),
               height: frame.h * (300 / frame.w),

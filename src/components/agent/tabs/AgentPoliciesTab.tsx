@@ -13,7 +13,7 @@ import type { Policy, Endorsement } from '@/types/index.ts'
 
 const Spinner = () => (
   <div className="flex items-center justify-center py-12">
-    <span className="w-8 h-8 border-3 border-purple-500 border-t-transparent rounded-full animate-spin" />
+    <span className="w-8 h-8 border-3 border-[#EFF0FC]0 border-t-transparent rounded-full animate-spin" />
   </div>
 )
 
@@ -217,7 +217,7 @@ export default function AgentPoliciesTab() {
                           onClick={() => setSelectedPolicy(policy)}
                           className={cn(
                             'border-b border-gray-50 last:border-0 hover:bg-gray-50 cursor-pointer transition-colors',
-                            selectedPolicy?.id === policy.id && 'bg-purple-50'
+                            selectedPolicy?.id === policy.id && 'bg-[#EFF0FC]'
                           )}
                         >
                           <td className="px-6 py-4 font-medium">{policy.policyNumber}</td>
@@ -414,7 +414,7 @@ export default function AgentPoliciesTab() {
               type="checkbox"
               checked={form.autoRenew}
               onChange={(e) => setForm((f) => ({ ...f, autoRenew: e.target.checked }))}
-              className="w-4 h-4 rounded border-gray-300 text-purple-600 focus:ring-purple-500"
+              className="w-4 h-4 rounded border-gray-300 text-htc-primary focus:ring-[#EFF0FC]0"
             />
             Auto-renew policy
           </label>

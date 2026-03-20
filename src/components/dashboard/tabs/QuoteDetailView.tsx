@@ -30,19 +30,14 @@ const statusBadge: Record<string, 'success' | 'warning' | 'info' | 'neutral' | '
 }
 
 const typeConfig: Record<string, { label: string; icon: typeof Car; color: string }> = {
-  auto: { label: 'Auto Insurance', icon: Car, color: 'text-blue-500' },
-  home: { label: 'Home Insurance', icon: Home, color: 'text-orange-500' },
-  health: { label: 'Health Insurance', icon: HeartPulse, color: 'text-pink-500' },
-  life: { label: 'Life Insurance', icon: Heart, color: 'text-emerald-500' },
-  travel: { label: 'Travel Insurance', icon: Plane, color: 'text-sky-500' },
-  bike: { label: 'Bike Insurance', icon: Bike, color: 'text-indigo-500' },
-  workers_comp: { label: 'Workers Compensation', icon: Briefcase, color: 'text-amber-500' },
+  auto: { label: 'Auto Insurance', icon: Car, color: 'text-htc-primary' },
+  home: { label: 'Home Insurance', icon: Home, color: 'text-htc-blue' },
 }
 
 const planStyles: Record<string, { border: string; bg: string; accent: string; headerBg: string }> = {
   Basic: { border: 'border-gray-200', bg: 'bg-gray-50', accent: 'text-gray-700', headerBg: 'bg-gradient-to-r from-gray-100 to-gray-50' },
   Standard: { border: 'border-blue-200', bg: 'bg-blue-50', accent: 'text-blue-700', headerBg: 'bg-gradient-to-r from-blue-100 to-blue-50' },
-  Premium: { border: 'border-purple-200', bg: 'bg-purple-50', accent: 'text-purple-700', headerBg: 'bg-gradient-to-r from-purple-100 to-purple-50' },
+  Premium: { border: 'border-[#B8B2E0]', bg: 'bg-[#EFF0FC]', accent: 'text-htc-btn-hover', headerBg: 'bg-gradient-to-r from-[#D6D3F0] to-[#EFF0FC]' },
 }
 
 export default function QuoteDetailView({ quoteId, onBack }: QuoteDetailViewProps) {
@@ -112,7 +107,7 @@ export default function QuoteDetailView({ quoteId, onBack }: QuoteDetailViewProp
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Spinner size="md" className="text-purple-600" />
+        <Spinner size="md" className="text-htc-primary" />
       </div>
     )
   }
@@ -121,7 +116,7 @@ export default function QuoteDetailView({ quoteId, onBack }: QuoteDetailViewProp
     return (
       <div className="text-center py-20">
         <p className="text-red-500 font-medium">{error || 'Quote not found'}</p>
-        <button onClick={onBack} className="mt-4 text-sm font-semibold text-purple-600">
+        <button onClick={onBack} className="mt-4 text-sm font-semibold text-htc-primary">
           Back to Quotes
         </button>
       </div>
@@ -147,7 +142,7 @@ export default function QuoteDetailView({ quoteId, onBack }: QuoteDetailViewProp
       {/* Header Card */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <Card className="mb-6 overflow-hidden !p-0">
-          <div className="bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 px-8 py-6 text-white">
+          <div className="bg-gradient-to-r from-htc-primary via-indigo-600 to-htc-btn-hover px-8 py-6 text-white">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-lg">
@@ -217,8 +212,8 @@ export default function QuoteDetailView({ quoteId, onBack }: QuoteDetailViewProp
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {profile.fullName && (
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center">
-                      <User size={14} className="text-purple-500" />
+                    <div className="w-8 h-8 rounded-lg bg-[#EFF0FC] flex items-center justify-center">
+                      <User size={14} className="text-[#EFF0FC]0" />
                     </div>
                     <div>
                       <p className="text-[10px] text-gray-400 font-medium">Full Name</p>
@@ -279,10 +274,10 @@ export default function QuoteDetailView({ quoteId, onBack }: QuoteDetailViewProp
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.15 + idx * 0.05 }}
                 >
-                  <Card className={cn('relative border-2 overflow-hidden !p-0 h-full flex flex-col', style.border, plan.recommended && 'ring-2 ring-purple-500 shadow-lg shadow-purple-500/10')}>
+                  <Card className={cn('relative border-2 overflow-hidden !p-0 h-full flex flex-col', style.border, plan.recommended && 'ring-2 ring-[#EFF0FC]0 shadow-lg shadow-[#EFF0FC]0/10')}>
                     {plan.recommended && (
                       <div className="absolute top-3 right-3 z-10">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-purple-600 text-white text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-htc-primary text-white text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
                           <Star size={10} fill="currentColor" /> Recommended
                         </span>
                       </div>
@@ -358,7 +353,7 @@ export default function QuoteDetailView({ quoteId, onBack }: QuoteDetailViewProp
               <button
                 onClick={handleDownloadPdf}
                 disabled={downloadingPdf}
-                className="inline-flex items-center gap-2 text-sm font-medium text-purple-600 hover:text-purple-700 transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-medium text-htc-primary hover:text-htc-btn-hover transition-colors"
               >
                 {downloadingPdf ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
                 Export PDF
@@ -372,7 +367,7 @@ export default function QuoteDetailView({ quoteId, onBack }: QuoteDetailViewProp
                     {plans.map((plan) => (
                       <th key={plan.id} className={cn('text-center py-3 px-4 font-bold', planStyles[plan.planName]?.accent || 'text-gray-700')}>
                         {plan.planName}
-                        {plan.recommended && <Star size={12} className="inline ml-1 text-purple-500" fill="currentColor" />}
+                        {plan.recommended && <Star size={12} className="inline ml-1 text-[#EFF0FC]0" fill="currentColor" />}
                       </th>
                     ))}
                   </tr>

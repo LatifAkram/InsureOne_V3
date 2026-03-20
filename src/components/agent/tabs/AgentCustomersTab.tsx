@@ -8,7 +8,7 @@ import CustomerDetailView from './CustomerDetailView.tsx'
 
 const Spinner = () => (
   <div className="flex items-center justify-center py-12">
-    <span className="w-8 h-8 border-3 border-purple-500 border-t-transparent rounded-full animate-spin" />
+    <span className="w-8 h-8 border-3 border-[#EFF0FC]0 border-t-transparent rounded-full animate-spin" />
   </div>
 )
 

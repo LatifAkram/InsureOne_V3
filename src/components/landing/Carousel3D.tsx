@@ -1,7 +1,9 @@
 import { useCarousel } from '@/hooks/index.ts'
 import { useVideoPlayback } from '@/hooks/index.ts'
 import { carouselItems } from '@/constants/index.ts'
+import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { cn } from '@/lib/cn.ts'
 
 /* ─── LOB Side Panel Data ─── */
 interface LOBFeature {
@@ -86,34 +88,34 @@ const lobPanelData: Record<number, { left: { title: string; features: LOBFeature
 }
 
 const lobColors: Record<number, string> = {
-  0: '#8B5CF6', // purple - auto
-  1: '#10B981', // green - home
-  2: '#3B82F6', // blue - health
-  3: '#F59E0B', // amber - workers
+  0: '#2F2960', // htc-primary - auto
+  1: '#50A9D3', // htc-blue - home
+  2: '#A25CCC', // htc-purple - health
+  3: '#EF7C31', // htc-orange - workers
 }
 
 /* ─── Transform configs ─── */
 const desktopTransforms: Record<string, React.CSSProperties> = {
   center: {
-    transform: 'translate(-50%, -50%) scale(1.15)',
+    transform: 'translate(-50%, -50%) scale(1.2)',
     zIndex: 3,
     opacity: 1,
     filter: 'drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1))',
   },
   left: {
-    transform: 'translate(-120%, -50%) scale(0.6)',
+    transform: 'translate(-110%, -50%) scale(0.45)',
     zIndex: 2,
-    opacity: 0.6,
-    filter: 'blur(1px) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.05))',
+    opacity: 0.4,
+    filter: 'blur(2px) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.05))',
   },
   right: {
-    transform: 'translate(20%, -50%) scale(0.6)',
+    transform: 'translate(10%, -50%) scale(0.45)',
     zIndex: 2,
-    opacity: 0.6,
-    filter: 'blur(1px) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.05))',
+    opacity: 0.4,
+    filter: 'blur(2px) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.05))',
   },
   hidden: {
-    transform: 'translate(-50%, -50%) scale(0.4)',
+    transform: 'translate(-50%, -50%) scale(0.3)',
     zIndex: 1,
     opacity: 0,
     pointerEvents: 'none' as const,
@@ -164,26 +166,25 @@ const featureVariantsRight = {
   visible: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.35, ease: [0.25, 1, 0.5, 1] as [number, number, number, number] } },
 }
 
-/* ─── Carousel Video Item ─── */
+/* ─── Carousel Image Item (static frame from video) ─── */
 function CarouselVideoItem({ src, position, isMobile }: { src: string; position: string; isMobile: boolean }) {
-  const videoRef = useVideoPlayback(position === 'center')
   const transforms = isMobile ? mobileTransforms : desktopTransforms
 
   return (
     <div
-      className="absolute top-1/2 left-1/2 w-[260px] md:w-[400px] rounded-[20px] overflow-hidden transition-all duration-[600ms] ease-smooth"
+      className="absolute top-1/2 left-1/2 w-[220px] md:w-[340px] rounded-[18px] overflow-hidden transition-all duration-[600ms] ease-smooth"
       style={{
         transformOrigin: 'center',
         ...transforms[position],
       }}
     >
       <video
-        ref={videoRef}
         src={src}
         muted
-        loop
         playsInline
-        className="w-full h-full object-cover"
+        preload="metadata"
+        ref={(el) => { if (el) { el.currentTime = 0.1; el.pause(); } }}
+        className="w-full h-full object-cover pointer-events-none"
         style={{ mixBlendMode: 'darken', filter: 'contrast(1.05)' }}
       />
     </div>
@@ -195,17 +196,17 @@ function FeatureCard({ icon, label, detail, color, direction }: LOBFeature & { c
   return (
     <motion.div
       variants={direction === 'left' ? featureVariants : featureVariantsRight}
-      className="flex items-center gap-3 p-3 rounded-xl bg-white/80 backdrop-blur-sm border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 cursor-default"
+      className="flex items-center gap-2 p-2 rounded-lg bg-white/80 backdrop-blur-sm border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 cursor-default"
     >
       <div
-        className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+        className="w-7 h-7 rounded-md flex items-center justify-center shrink-0"
         style={{ background: `${color}15`, color }}
       >
         {icon}
       </div>
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-gray-800 leading-tight">{label}</p>
-        <p className="text-[11px] text-gray-400 leading-tight">{detail}</p>
+        <p className="text-xs font-semibold text-gray-800 leading-tight">{label}</p>
+        <p className="text-[9px] text-gray-400 leading-tight">{detail}</p>
       </div>
     </motion.div>
   )
@@ -231,7 +232,7 @@ function InfoPanel({ title, features, color, direction }: {
           className="inline-block w-8 h-1 rounded-full mb-2"
           style={{ background: color }}
         />
-        <h3 className="font-display font-bold text-lg text-gray-800 leading-snug">{title}</h3>
+        <h3 className="font-display font-bold text-sm text-gray-800 leading-snug">{title}</h3>
       </motion.div>
       {features.map((f, i) => (
         <FeatureCard key={i} {...f} color={color} direction={direction} />
@@ -250,7 +251,7 @@ function DetailCard({ title, description, price, strikePrice, savings }: {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.3, ease: [0.25, 1, 0.5, 1] as const }}
-      className="inline-flex items-center justify-between gap-8 md:gap-12 bg-white rounded-full py-5 px-8 md:px-10 shadow-[0_10px_30px_rgba(0,0,0,0.08)] border border-gray-100 min-w-0 md:min-w-[450px]"
+      className="inline-flex items-center justify-between gap-6 bg-white rounded-full py-3 px-6 shadow-[0_8px_24px_rgba(0,0,0,0.06)] border border-gray-100 min-w-0 md:min-w-[350px]"
     >
       <div className="text-left">
         <h3 className="font-display text-base md:text-lg font-bold">{title}</h3>
@@ -294,15 +295,19 @@ function ProgressDots({ total, current, color }: { total: number; current: numbe
 }
 
 /* ─── Main Carousel ─── */
-export default function Carousel3D() {
+export default function Carousel3D({ onSlideChange }: { onSlideChange?: (index: number) => void }) {
   const { currentIndex, rotate, getItemPosition, onMouseEnter, onMouseLeave } = useCarousel(carouselItems.length)
   const currentData = carouselItems[currentIndex]
   const currentPanels = lobPanelData[currentIndex]
   const currentColor = lobColors[currentIndex]
 
+  useEffect(() => {
+    onSlideChange?.(currentIndex)
+  }, [currentIndex, onSlideChange])
+
   return (
     <motion.section
-      className="py-12 md:py-16 px-5 overflow-hidden"
+      className="py-6 md:py-8 px-4 overflow-hidden"
       id="products-section"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
@@ -310,35 +315,33 @@ export default function Carousel3D() {
     >
       <div className="max-w-[1200px] mx-auto text-center">
         <motion.div
-          className="inline-flex items-center gap-2 bg-purple-50 text-purple-600 px-4 py-1.5 rounded-full text-sm font-semibold mb-5"
+          className="inline-flex items-center gap-2 bg-[#EFF0FC] text-htc-primary px-3 py-1 rounded-full text-xs font-semibold mb-3"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <span className="w-1.5 h-1.5 bg-purple-500 rounded-full" />
+          <span className="w-1.5 h-1.5 bg-htc-primary rounded-full" />
           Our Products
         </motion.div>
         <motion.h2
-          className="font-display text-2xl md:text-3xl lg:text-4xl font-bold mb-3"
+          className="font-display text-htc-h5 md:text-htc-h4 mb-1"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.05 }}
         >
           Protect what matters most
         </motion.h2>
         <motion.p
-          className="text-gray-500 text-sm md:text-base max-w-lg mx-auto mb-8"
+          className="text-gray-500 text-xs max-w-md mx-auto mb-5"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
         >
-          Explore, compare, and book your ideal coverage from our digital showcase
+          Explore, compare, and book your ideal coverage
         </motion.p>
 
         {/* Desktop: 3-column layout — Left Panel | Carousel | Right Panel */}
-        <div onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} className="hidden lg:grid lg:grid-cols-[240px_1fr_240px] gap-6 items-center mb-6">
+        <div onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} className="hidden lg:grid lg:grid-cols-[180px_1fr_180px] gap-4 items-center mb-4">
           {/* Left Info Panel */}
           <AnimatePresence mode="wait">
             <InfoPanel
@@ -351,7 +354,7 @@ export default function Carousel3D() {
           </AnimatePresence>
 
           {/* Carousel */}
-          <div className="relative h-[380px] z-10" style={{ perspective: '1200px' }}>
+          <div className="relative h-[280px] z-10" style={{ perspective: '1200px' }}>
             {carouselItems.map((item, index) => (
               <CarouselVideoItem
                 key={item.id}
@@ -389,7 +392,7 @@ export default function Carousel3D() {
 
         {/* Mobile: stacked layout */}
         <div className="lg:hidden">
-          <div className="relative h-[300px] mb-4" style={{ perspective: '1200px' }}>
+          <div className="relative h-[240px] mb-4" style={{ perspective: '1200px' }}>
             {carouselItems.map((item, index) => (
               <CarouselVideoItem
                 key={item.id}

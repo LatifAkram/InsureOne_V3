@@ -12,7 +12,7 @@ import type { User, Payment, Invoice } from '@/types/index.ts'
 
 const Spinner = () => (
   <div className="flex items-center justify-center py-12">
-    <span className="w-8 h-8 border-3 border-purple-500 border-t-transparent rounded-full animate-spin" />
+    <span className="w-8 h-8 border-3 border-[#EFF0FC]0 border-t-transparent rounded-full animate-spin" />
   </div>
 )
 
@@ -165,7 +165,7 @@ export default function AgentBillingTab() {
         )}
         {searchLoading && (
           <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-xl shadow-lg z-10 p-4 text-center">
-            <span className="w-5 h-5 border-2 border-purple-500 border-t-transparent rounded-full animate-spin inline-block" />
+            <span className="w-5 h-5 border-2 border-[#EFF0FC]0 border-t-transparent rounded-full animate-spin inline-block" />
           </div>
         )}
       </motion.div>
@@ -183,9 +183,9 @@ export default function AgentBillingTab() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
               >
-                <Card className="bg-purple-50 border-purple-100">
+                <Card className="bg-[#EFF0FC] border-[#D6D3F0]">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold">
+                    <div className="w-10 h-10 rounded-full bg-[#D6D3F0] flex items-center justify-center text-htc-primary font-bold">
                       {selectedCustomer.name.charAt(0).toUpperCase()}
                     </div>
                     <div>

@@ -16,7 +16,7 @@ interface AgentSummary {
 
 const Spinner = () => (
   <div className="flex items-center justify-center py-12">
-    <span className="w-8 h-8 border-3 border-purple-500 border-t-transparent rounded-full animate-spin" />
+    <span className="w-8 h-8 border-3 border-[#EFF0FC]0 border-t-transparent rounded-full animate-spin" />
   </div>
 )
 
@@ -94,7 +94,7 @@ export default function AgentHomeTab() {
           <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
         </svg>
       ),
-      color: 'bg-purple-50 text-purple-600',
+      color: 'bg-[#EFF0FC] text-htc-primary',
     },
   ]
 
@@ -163,7 +163,7 @@ export default function AgentHomeTab() {
                   <div key={activity.id} className="flex items-start gap-3 py-2 border-b border-gray-50 last:border-0">
                     <div
                       className="w-2 h-2 rounded-full mt-2 shrink-0"
-                      style={{ backgroundColor: activity.color || '#8B5CF6' }}
+                      style={{ backgroundColor: activity.color || '#2F2960' }}
                     />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">{activity.title}</p>

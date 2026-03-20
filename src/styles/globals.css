@@ -5,27 +5,50 @@
 @tailwind utilities;
 
 :root {
-  --bg-app: #F7F8FA;
+  /* ── HTC Backgrounds ──────────────────────── */
+  --bg-app: #F7F7F7;
   --bg-surface: #FFFFFF;
-  --purple-50: #F5F3FF;
-  --purple-500: #8B5CF6;
-  --purple-600: #7C3AED;
-  --purple-700: #6D28D9;
-  --blue-50: #EFF6FF;
-  --blue-500: #3B82F6;
-  --green-50: #ECFDF5;
-  --green-500: #10B981;
-  --red-50: #FEF2F2;
-  --red-500: #EF4444;
-  --text-main: #0F172A;
-  --text-muted: #64748B;
-  --text-light: #94A3B8;
-  --border-subtle: rgba(15, 23, 42, 0.06);
-  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.03), 0 1px 3px rgba(15, 23, 42, 0.02);
-  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.06);
-  --shadow-glow: 0 20px 60px rgba(124, 58, 237, 0.15);
-  --font-ui: 'Inter', sans-serif;
-  --font-display: 'Space Grotesk', sans-serif;
+  --bg-2: #F7F7F7;
+  --bg-3: #EAEAEA;
+  --bg-4: #EFF0FC;
+
+  /* ── HTC Primary Colors ────────────────────── */
+  --htc-primary: #2F2960;
+  --htc-orange: #EF7C31;
+  --htc-white: #FFFFFF;
+
+  /* ── HTC Secondary ─────────────────────────── */
+  --htc-purple: #A25CCC;
+  --htc-magenta: #F357F6;
+  --htc-blue: #50A9D3;
+  --htc-yellow: #F4D23B;
+
+  /* ── HTC Button ────────────────────────────── */
+  --htc-btn: #388FCD;
+  --htc-btn-hover: #033F63;
+  --htc-btn-disabled: #E7ECF2;
+
+  /* ── HTC Greys ─────────────────────────────── */
+  --htc-grey-1: #EAEAEA;
+  --htc-grey-2: #777777;
+  --htc-grey-3: #151515;
+
+  /* ── Text ───────────────────────────────────── */
+  --text-main: #000000;
+  --text-muted: #777777;
+  --text-light: #808080;
+  --text-disabled: #808080;
+
+  /* ── Shadows ────────────────────────────────── */
+  --shadow-sm: 0 4px 12px rgba(47, 41, 96, 0.03), 0 1px 3px rgba(47, 41, 96, 0.02);
+  --shadow-md: 0 12px 32px rgba(47, 41, 96, 0.06);
+  --shadow-glow: 0 20px 60px rgba(47, 41, 96, 0.15);
+
+  /* ── Fonts (HTC) ────────────────────────────── */
+  --font-ui: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* ── Transition ─────────────────────────────── */
   --transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -39,6 +62,11 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -67,4 +95,22 @@ a {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
+
+  /* ── HTC gradient utilities ────────────────── */
+  .htc-gradient-1 {
+    background: linear-gradient(135deg, #682047, #D03044, #EF7C31, #F4D23B);
+  }
+
+  .htc-gradient-2 {
+    background: linear-gradient(135deg, #3C247C, #8C33C1, #F357F6);
+  }
+
+  .htc-gradient-3 {
+    background: linear-gradient(135deg, #3C247C, #367C9E, #50A9D3);
+  }
+
+  .htc-gradient-4 {
+    background: linear-gradient(135deg, #2A4D14, #F4D23B);
+  }
+
 }

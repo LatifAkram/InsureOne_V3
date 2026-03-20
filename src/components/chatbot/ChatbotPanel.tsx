@@ -82,7 +82,7 @@ function AttachmentCard({ attachment }: { attachment: ChatAttachment }) {
     <button
       onClick={handleDownload}
       disabled={downloading}
-      className="flex items-center gap-3 mt-2 p-3 bg-white hover:bg-white rounded-2xl border border-gray-100/60 hover:border-purple-200 hover:shadow-sm transition-all max-w-[280px] group text-left"
+      className="flex items-center gap-3 mt-2 p-3 bg-white hover:bg-white rounded-2xl border border-gray-100/60 hover:border-[#B8B2E0] hover:shadow-sm transition-all max-w-[280px] group text-left"
     >
       <FileIcon type={attachment.type} />
       <div className="flex-1 min-w-0">
@@ -91,7 +91,7 @@ function AttachmentCard({ attachment }: { attachment: ChatAttachment }) {
           <p className="text-[11px] font-medium text-gray-500">{formatFileSize(attachment.size)}</p>
         )}
       </div>
-      <div className="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center text-purple-600 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+      <div className="w-8 h-8 rounded-full bg-[#EFF0FC] flex items-center justify-center text-htc-primary opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
         {downloading ? (
           <Loader2 size={16} className="animate-spin" />
         ) : (
@@ -126,10 +126,10 @@ function TransferCard({ msg }: { msg: ChatMessage }) {
 
   return (
     <div className="mt-3 p-5 bg-white rounded-2xl border border-gray-100 shadow-sm relative overflow-hidden group">
-      <div className="absolute inset-0 bg-gradient-to-r from-purple-500/[0.02] to-indigo-500/[0.02] opacity-0 group-hover:opacity-100 transition-opacity" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#EFF0FC]0/[0.02] to-indigo-500/[0.02] opacity-0 group-hover:opacity-100 transition-opacity" />
       <div className="relative z-10 flex items-center gap-4 mb-4">
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 p-0.5 shadow-sm">
-          <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center text-purple-600 font-bold text-lg">
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-htc-purple to-htc-primary p-0.5 shadow-sm">
+          <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center text-htc-primary font-bold text-lg">
             {agent.name[0]}
           </div>
         </div>
@@ -152,14 +152,14 @@ function TransferCard({ msg }: { msg: ChatMessage }) {
         <div className="space-y-2 relative z-10">
           <a
             href={`tel:${agent.phone}`}
-            className="flex items-center gap-3 px-4 py-2.5 bg-gray-50 rounded-xl hover:bg-purple-50 hover:text-purple-700 text-sm font-medium text-gray-700 transition-colors border border-transparent hover:border-purple-100"
+            className="flex items-center gap-3 px-4 py-2.5 bg-gray-50 rounded-xl hover:bg-[#EFF0FC] hover:text-htc-btn-hover text-sm font-medium text-gray-700 transition-colors border border-transparent hover:border-[#D6D3F0]"
           >
             <PhoneCall size={16} />
             {agent.phone}
           </a>
           <a
             href={`mailto:${agent.email}`}
-            className="flex items-center gap-3 px-4 py-2.5 bg-gray-50 rounded-xl hover:bg-purple-50 hover:text-purple-700 text-sm font-medium text-gray-700 transition-colors border border-transparent hover:border-purple-100"
+            className="flex items-center gap-3 px-4 py-2.5 bg-gray-50 rounded-xl hover:bg-[#EFF0FC] hover:text-htc-btn-hover text-sm font-medium text-gray-700 transition-colors border border-transparent hover:border-[#D6D3F0]"
           >
             <Mail size={16} />
             {agent.email}
@@ -220,19 +220,19 @@ export default function ChatbotPanel() {
         >
           <div className="flex items-center justify-between px-6 py-4 bg-white/60 border-b border-white/50 backdrop-blur-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 p-[1px] relative shadow-sm">
-                <div className="w-full h-full bg-[#0a0a0a] rounded-[10px] flex items-center justify-center overflow-hidden">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-htc-purple to-htc-primary p-[1px] relative shadow-sm">
+                <div className="w-full h-full bg-htc-primary-dark rounded-[10px] flex items-center justify-center overflow-hidden">
                   <AnimatedAgentIcon size={32} />
                 </div>
                 <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-white shadow-sm" />
               </div>
               <div>
                 <strong className="text-[15px] font-bold text-gray-900 leading-tight block">AI Agent</strong>
-                <p className="text-[10px] font-bold text-purple-600 uppercase tracking-wider mt-0.5">Online &bull; Ready</p>
+                <p className="text-[10px] font-bold text-htc-primary uppercase tracking-wider mt-0.5">Online &bull; Ready</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <button onClick={resetConversation} title="Refresh Chat" className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-purple-50 hover:text-purple-600 transition-colors">
+              <button onClick={resetConversation} title="Refresh Chat" className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-[#EFF0FC] hover:text-htc-primary transition-colors">
                 <RefreshCw size={14} strokeWidth={2.5} />
               </button>
               <button onClick={toggleChat} className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-red-50 hover:text-red-500 transition-colors">
@@ -264,8 +264,8 @@ export default function ChatbotPanel() {
                     className={cn(
                       'rounded-2xl px-5 py-3.5 text-sm max-w-[85%] leading-relaxed shadow-sm',
                       msg.sender === 'user'
-                        ? 'bg-gradient-to-br from-purple-600 to-indigo-600 text-white rounded-br-sm'
-                        : 'bg-white border border-gray-100/60 text-gray-800 rounded-tl-sm [&_table]:w-full [&_table]:text-xs [&_table]:mt-2 [&_th]:text-left [&_th]:p-2 [&_th]:border-b [&_th]:border-gray-200 [&_td]:p-2 [&_td]:border-b [&_td]:border-gray-100 [&_ul]:ml-4 [&_ul]:list-disc [&_ol]:ml-4 [&_ol]:list-decimal [&_li]:mt-1.5 [&_strong]:font-semibold [&_a]:text-purple-600 [&_a]:underline',
+                        ? 'bg-gradient-to-br from-htc-primary to-indigo-600 text-white rounded-br-sm'
+                        : 'bg-white border border-gray-100/60 text-gray-800 rounded-tl-sm [&_table]:w-full [&_table]:text-xs [&_table]:mt-2 [&_th]:text-left [&_th]:p-2 [&_th]:border-b [&_th]:border-gray-200 [&_td]:p-2 [&_td]:border-b [&_td]:border-gray-100 [&_ul]:ml-4 [&_ul]:list-disc [&_ol]:ml-4 [&_ol]:list-decimal [&_li]:mt-1.5 [&_strong]:font-semibold [&_a]:text-htc-primary [&_a]:underline',
                     )}
                     dangerouslySetInnerHTML={{ __html: msg.content }}
                   />
@@ -289,7 +289,7 @@ export default function ChatbotPanel() {
                   {[0, 1, 2].map((i) => (
                     <span
                       key={i}
-                      className="w-2 h-2 bg-purple-400 rounded-full"
+                      className="w-2 h-2 bg-htc-purple rounded-full"
                       style={{ animation: `type 1.4s infinite ${i * 0.2}s` }}
                     />
                   ))}
@@ -303,7 +303,7 @@ export default function ChatbotPanel() {
                   <button
                     key={qr.label}
                     onClick={() => sendMessage(qr.message)}
-                    className="px-4 py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-xl transition-colors border border-purple-100 hover:border-purple-200"
+                    className="px-4 py-2 bg-[#EFF0FC] hover:bg-[#D6D3F0] text-htc-btn-hover text-xs font-bold rounded-xl transition-colors border border-[#D6D3F0] hover:border-[#B8B2E0]"
                   >
                     {qr.label}
                   </button>
@@ -359,7 +359,7 @@ export default function ChatbotPanel() {
               onClick={() => fileInputRef.current?.click()}
               disabled={isTyping}
               title="Attach file"
-              className="w-12 h-12 shrink-0 bg-white shadow-sm border border-gray-100 rounded-xl flex items-center justify-center text-gray-500 hover:text-purple-600 hover:border-purple-200 hover:shadow-md transition-all duration-300 disabled:opacity-50"
+              className="w-12 h-12 shrink-0 bg-white shadow-sm border border-gray-100 rounded-xl flex items-center justify-center text-gray-500 hover:text-htc-primary hover:border-[#B8B2E0] hover:shadow-md transition-all duration-300 disabled:opacity-50"
             >
               <Paperclip size={20} />
             </button>
@@ -370,12 +370,12 @@ export default function ChatbotPanel() {
               onKeyDown={handleKeyDown}
               placeholder="Ask anything..."
               disabled={isTyping}
-              className="flex-1 bg-white shadow-sm border border-gray-100 rounded-xl px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-300 transition-all duration-300 disabled:opacity-50"
+              className="flex-1 bg-white shadow-sm border border-gray-100 rounded-xl px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#EFF0FC]0/30 focus:border-purple-300 transition-all duration-300 disabled:opacity-50"
             />
             <button
               onClick={handleSend}
               disabled={isTyping}
-              className="w-12 h-12 shrink-0 bg-gradient-to-br from-purple-600 to-indigo-600 shadow-md shadow-purple-500/20 rounded-xl flex items-center justify-center text-white hover:from-purple-700 hover:to-indigo-700 hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300 disabled:opacity-50"
+              className="w-12 h-12 shrink-0 bg-gradient-to-br from-htc-primary to-indigo-600 shadow-md shadow-[#EFF0FC]0/20 rounded-xl flex items-center justify-center text-white hover:from-htc-btn-hover hover:to-indigo-700 hover:shadow-lg hover:shadow-[#EFF0FC]0/30 transition-all duration-300 disabled:opacity-50"
             >
               <Send size={18} className="translate-x-0.5" />
             </button>

@@ -8,7 +8,7 @@ export const ROUTES = {
   AGENT_DASHBOARD_TAB: '/agent/:tab',
 } as const
 
-export const DASHBOARD_TABS = ['home', 'policies', 'billing', 'claims', 'quotes'] as const
+export const DASHBOARD_TABS = ['home', 'policies', 'billing', 'claims'] as const
 export type DashboardTab = (typeof DASHBOARD_TABS)[number]
 
 export const AGENT_TABS = ['home', 'customers', 'policies', 'claims', 'billing', 'commissions'] as const

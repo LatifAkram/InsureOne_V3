@@ -1,16 +1,19 @@
-import Database from 'better-sqlite3'
 import { drizzle } from 'drizzle-orm/better-sqlite3'
-import { env } from './env.js'
+import Database from 'better-sqlite3'
+import path from 'path'
+import { fileURLToPath } from 'url'
 import * as schema from '../db/schema/index.js'
-import { mkdirSync } from 'fs'
-import { dirname } from 'path'
+import { logger } from '../utils/logger.js'
 
-// Ensure data directory exists
-mkdirSync(dirname(env.DATABASE_URL), { recursive: true })
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const dbPath = path.resolve(__dirname, '../../insureone.db')
 
-const sqlite = new Database(env.DATABASE_URL)
+const sqlite = new Database(dbPath)
 sqlite.pragma('journal_mode = WAL')
 sqlite.pragma('foreign_keys = ON')
 
+logger.info(`SQLite database opened at ${dbPath}`)
+
 export const db = drizzle(sqlite, { schema })
 export type DB = typeof db
+export { sqlite }

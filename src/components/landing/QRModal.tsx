@@ -15,10 +15,10 @@ export default function QRModal({ isOpen, onClose }: QRModalProps) {
         <div className="relative w-[220px] h-[220px] mx-auto mb-6">
           {/* Corner brackets */}
           <div className="absolute inset-0">
-            <span className="absolute top-0 left-0 w-6 h-6 border-t-[3px] border-l-[3px] border-purple-500 rounded-tl-lg" />
-            <span className="absolute top-0 right-0 w-6 h-6 border-t-[3px] border-r-[3px] border-purple-500 rounded-tr-lg" />
-            <span className="absolute bottom-0 left-0 w-6 h-6 border-b-[3px] border-l-[3px] border-purple-500 rounded-bl-lg" />
-            <span className="absolute bottom-0 right-0 w-6 h-6 border-b-[3px] border-r-[3px] border-purple-500 rounded-br-lg" />
+            <span className="absolute top-0 left-0 w-6 h-6 border-t-[3px] border-l-[3px] border-[#EFF0FC]0 rounded-tl-lg" />
+            <span className="absolute top-0 right-0 w-6 h-6 border-t-[3px] border-r-[3px] border-[#EFF0FC]0 rounded-tr-lg" />
+            <span className="absolute bottom-0 left-0 w-6 h-6 border-b-[3px] border-l-[3px] border-[#EFF0FC]0 rounded-bl-lg" />
+            <span className="absolute bottom-0 right-0 w-6 h-6 border-b-[3px] border-r-[3px] border-[#EFF0FC]0 rounded-br-lg" />
           </div>
           {/* QR image */}
           <img src={qrImg} className="w-[200px] h-[200px] mx-auto mt-[10px] rounded-lg" alt="QR Code" />
@@ -26,8 +26,8 @@ export default function QRModal({ isOpen, onClose }: QRModalProps) {
           <motion.div
             className="absolute left-3 right-3 h-[2px] rounded-full"
             style={{
-              background: 'linear-gradient(90deg, transparent, #8B5CF6, #8B5CF6, transparent)',
-              boxShadow: '0 0 12px rgba(139, 92, 246, 0.5)',
+              background: 'linear-gradient(90deg, transparent, #2F2960, #2F2960, transparent)',
+              boxShadow: '0 0 12px rgba(47, 41, 96, 0.5)',
             }}
             animate={{ top: ['10px', '210px', '10px'] }}
             transition={{ duration: 2.5, ease: 'easeInOut', repeat: Infinity }}

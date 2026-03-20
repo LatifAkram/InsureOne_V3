@@ -1,21 +1,43 @@
-import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core'
+import { sqliteTable, text, integer,} from 'drizzle-orm/sqlite-core'
 
 export const policies = sqliteTable('policies', {
   id: text('id').primaryKey(),
   userId: text('user_id').notNull(),
   agentId: text('agent_id'),
-  type: text('type', { enum: ['auto', 'home', 'health', 'life', 'travel', 'bike', 'workers_comp'] }).notNull(),
+  type: text('type').notNull(),
   displayName: text('display_name').notNull(),
   policyNumber: text('policy_number').notNull().unique(),
-  status: text('status', { enum: ['active', 'expired', 'pending', 'cancelled', 'lapsed'] }).notNull().default('active'),
-  premium: integer('premium').notNull(), // cents
-  premiumFrequency: text('premium_frequency', { enum: ['monthly', 'quarterly', 'yearly'] }).notNull().default('yearly'),
+  status: text('status').notNull().default('active'),
+  premium: integer('premium').notNull(),
+  premiumFrequency: text('premium_frequency').notNull().default('yearly'),
   deductible: integer('deductible').default(0),
   coverageLimit: integer('coverage_limit').default(0),
   validFrom: text('valid_from').notNull(),
   validUntil: text('valid_until').notNull(),
   autoRenew: integer('auto_renew', { mode: 'boolean' }).default(true),
   icon: text('icon'),
+  /* --- Personal Auto fields --- */
+  insuredName: text('insured_name'),
+  insuredPhone: text('insured_phone'),
+  insuredEmail: text('insured_email'),
+  insuredAddress: text('insured_address'),
+  insuredCity: text('insured_city'),
+  insuredCounty: text('insured_county'),
+  insuredState: text('insured_state'),
+  insuredSsn: text('insured_ssn'),
+  termType: text('term_type'),
+  multiPolicy: integer('multi_policy', { mode: 'boolean' }).default(false),
+  additionalNamedInsureds: text('additional_named_insureds'),
+  driversJson: text('drivers_json'),
+  vehiclesJson: text('vehicles_json'),
+  paCoveragesJson: text('pa_coverages_json'),
+  riskAnalysisJson: text('risk_analysis_json'),
+  /* --- Personal Home fields --- */
+  dwellingJson: text('dwelling_json'),
+  protectionJson: text('protection_json'),
+  constructionJson: text('construction_json'),
+  homeCoveragesJson: text('home_coverages_json'),
+  watercraftJson: text('watercraft_json'),
   createdAt: text('created_at').notNull().$defaultFn(() => new Date().toISOString()),
   updatedAt: text('updated_at').notNull().$defaultFn(() => new Date().toISOString()),
 })

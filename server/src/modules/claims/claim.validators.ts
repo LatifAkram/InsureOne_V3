@@ -6,7 +6,7 @@ export const fileClaimBody = z.object({
   description: z.string().min(1, 'Description is required'),
   incidentDate: z.string().min(1, 'Incident date is required'),
   incidentLocation: z.string().optional(),
-  amountClaimed: z.number().int().positive().optional(),
+  amountClaimed: z.number().int().nonnegative().optional(),
 });
 
 export const uploadClaimDocBody = z.object({

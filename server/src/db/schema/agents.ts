@@ -12,6 +12,6 @@ export const agents = sqliteTable('agents', {
   agencyName: text('agency_name'),
   phone: text('phone'),
   commissionRate: real('commission_rate').default(0.1),
-  status: text('status', { enum: ['active', 'inactive'] }).notNull().default('active'),
+  status: text('status').notNull().default('active'),
   createdAt: text('created_at').notNull().$defaultFn(() => new Date().toISOString()),
 })

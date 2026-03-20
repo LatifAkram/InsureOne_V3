@@ -6,7 +6,7 @@ import { formatCurrency } from '@/lib/format.ts'
 
 const Spinner = () => (
   <div className="flex items-center justify-center py-12">
-    <span className="w-8 h-8 border-3 border-purple-500 border-t-transparent rounded-full animate-spin" />
+    <span className="w-8 h-8 border-3 border-[#EFF0FC]0 border-t-transparent rounded-full animate-spin" />
   </div>
 )
 
@@ -75,7 +75,7 @@ export default function AgentCommissionsTab() {
     {
       label: 'Year to Date',
       value: formatCurrency((summary?.ytd ?? 0) / 100),
-      color: 'bg-purple-50 text-purple-600',
+      color: 'bg-[#EFF0FC] text-htc-primary',
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
@@ -146,7 +146,7 @@ export default function AgentCommissionsTab() {
                         {formatCurrency(entry.amount / 100)}
                       </span>
                       <div
-                        className="w-full max-w-[48px] bg-purple-500 rounded-t-md transition-all duration-300 hover:bg-purple-600 min-h-[4px]"
+                        className="w-full max-w-[48px] bg-[#EFF0FC]0 rounded-t-md transition-all duration-300 hover:bg-htc-primary min-h-[4px]"
                         style={{ height: `${Math.max(height, 2)}%` }}
                         title={`${entry.month}: ${formatCurrency(entry.amount / 100)}`}
                       />
